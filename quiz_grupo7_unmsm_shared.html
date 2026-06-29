@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Chapa Tu Regalo – UNMSM Grupo 7</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+:root{--navy:#060e1f;--indigo:#0f1f5c;--violet:#4f31e4;--sky:#38b6f5;--lime:#b5e320;--gold:#e8c200;--white:#ffffff;--card:rgba(10,22,52,0.72);--card-border:rgba(56,182,245,0.18);--muted:#7a93cc;--radius:20px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 15% 10%,#1a3a9e44 0%,transparent 60%),radial-gradient(ellipse 60% 70% at 85% 20%,#0d2580aa 0%,transparent 55%),radial-gradient(ellipse 90% 50% at 50% 100%,#09194466 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 70% 60%,#4f31e422 0%,transparent 50%),linear-gradient(160deg,#060e1f 0%,#0b1a47 40%,#06122e 70%,#040c1c 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle 1.5px at 10% 25%,rgba(56,182,245,.55) 0%,transparent 100%),radial-gradient(circle 1px at 25% 70%,rgba(181,227,32,.4) 0%,transparent 100%),radial-gradient(circle 2px at 40% 15%,rgba(56,182,245,.35) 0%,transparent 100%),radial-gradient(circle 1px at 55% 85%,rgba(79,49,228,.5) 0%,transparent 100%),radial-gradient(circle 1.5px at 68% 40%,rgba(56,182,245,.45) 0%,transparent 100%),radial-gradient(circle 1px at 80% 60%,rgba(181,227,32,.3) 0%,transparent 100%),radial-gradient(circle 2px at 90% 20%,rgba(56,182,245,.4) 0%,transparent 100%),radial-gradient(circle 1px at 15% 55%,rgba(79,49,228,.35) 0%,transparent 100%)}
+.bg-glow-line{position:fixed;top:0;left:0;right:0;height:3px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent 0%,#4f31e4 20%,#38b6f5 50%,#b5e320 80%,transparent 100%);opacity:.85}
+.bg-texture{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");background-size:200px 200px}
+.bg-grid{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(circle,rgba(56,182,245,.12) 1px,transparent 1px);background-size:32px 32px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(70px);opacity:.12;animation:floatOrb 12s ease-in-out infinite alternate}
+.orb1{width:420px;height:420px;background:#1a3ecf;top:-100px;left:-80px;animation-duration:14s}
+.orb2{width:300px;height:300px;background:#38b6f5;bottom:5%;right:-60px;animation-duration:18s;animation-delay:-4s}
+.orb3{width:250px;height:250px;background:#4f31e4;top:40%;left:30%;animation-duration:22s;animation-delay:-8s;opacity:.09}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}100%{transform:translate(-20px,20px) scale(.95)}}
+.wrap{position:relative;z-index:2;width:100%;max-width:680px;padding:0 16px 48px}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 8px;gap:10px}
+.top-bar-left{display:flex;align-items:center;gap:10px}
+.unmsm-logo-block{display:flex;flex-direction:column;align-items:flex-start;line-height:1;flex-shrink:0}
+.unmsm-logo-top{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:3px;color:var(--gold);text-shadow:0 0 12px rgba(232,194,0,.45);text-transform:uppercase}
+.unmsm-logo-sub{font-family:'Nunito',sans-serif;font-size:.52rem;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+.unmsm-logo-line{width:100%;height:2px;margin-top:3px;background:linear-gradient(90deg,var(--gold),var(--sky),transparent);border-radius:2px}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:-.5px;line-height:1.1}
+.logo span{color:var(--lime)}.logo small{display:block;font-size:.6rem;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase}
+.badge-unmsm{font-size:.68rem;font-weight:700;background:rgba(15,31,92,.7);border:1px solid rgba(56,182,245,.35);padding:5px 13px;border-radius:99px;color:var(--sky);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;backdrop-filter:blur(10px);box-shadow:0 0 12px rgba(56,182,245,.15)}
+.hud{display:flex;align-items:center;gap:10px;background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--card-border);border-radius:var(--radius);padding:10px 16px;margin-bottom:14px;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.07)}
+.hud-avatar-mini{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;border:2px solid rgba(56,182,245,.4);background:rgba(56,182,245,.08)}
+.hud-lives{display:flex;gap:4px;font-size:1.1rem}
+.hud-score{flex:1;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--lime)}
+.hud-score small{display:block;font-size:.6rem;color:var(--muted);font-weight:600;font-family:'Nunito',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.timer-wrap{position:relative;width:48px;height:48px}.timer-svg{transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:#1e3060;stroke-width:4}.timer-fill{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .9s linear,stroke .3s}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem}
+.progress-bar{height:7px;background:rgba(30,48,96,.6);border-radius:99px;margin-bottom:16px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--sky),var(--lime));border-radius:99px;transition:width .5s ease;box-shadow:0 0 8px rgba(56,182,245,.6)}
+.q-label{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.screen{display:none;flex-direction:column;gap:14px}.screen.active{display:flex}
+.splash-card{background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--card-border);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
+.splash-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#4f31e4,#38b6f5,#b5e320,transparent);opacity:.9}
+.splash-unmsm-logo{display:flex;flex-direction:column;align-items:center;margin:0 auto 16px;gap:4px}
+.splash-unmsm-top{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;letter-spacing:6px;color:var(--gold);text-shadow:0 0 24px rgba(232,194,0,.5)}
+.splash-unmsm-name{font-family:'Nunito',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.splash-unmsm-line{width:80px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--sky),transparent);border-radius:2px}
+.splash-card h1{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700;line-height:1.15;margin-bottom:8px}
+.splash-card h1 em{color:var(--lime);font-style:normal}
+.splash-card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:18px}
+.pills{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.pill{background:rgba(15,31,92,.7);border:1px solid rgba(56,182,245,.2);border-radius:99px;padding:5px 14px;font-size:.75rem;font-weight:700;color:var(--sky);backdrop-filter:blur(8px)}
+.avatar-section{margin-bottom:16px}.avatar-label{font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;text-align:left}
+.avatar-grid{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.av-opt{width:52px;height:52px;border-radius:50%;border:3px solid transparent;font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border .15s,transform .15s;background:rgba(13,27,48,.8)}
+.av-opt:hover{transform:scale(1.1)}.av-opt.selected{border-color:var(--lime);transform:scale(1.12);box-shadow:0 0 0 3px #b5e32033}
+.name-input{width:100%;background:rgba(6,14,31,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(56,182,245,.25);border-radius:15px;padding:14px 18px;font-size:.97rem;color:var(--white);font-family:'Nunito',sans-serif;font-weight:600;outline:none;margin-bottom:12px;transition:border .2s,box-shadow .2s}
+.name-input::placeholder{color:var(--muted)}.name-input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(79,49,228,.2)}
+.btn{border:none;border-radius:14px;padding:14px 24px;font-size:1rem;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:transform .1s,filter .2s;width:100%;letter-spacing:.3px}
+.btn:active{transform:scale(.97)}.btn-lime{background:var(--lime);color:#0a1628}.btn-lime:hover{filter:brightness(1.08)}
+.btn-violet{background:var(--violet);color:#fff}.btn-ghost{background:transparent;border:2px solid rgba(56,182,245,.2);color:var(--muted);font-weight:700}
+.btn-ghost:hover{border-color:var(--sky);color:var(--sky)}
+.q-card{background:var(--card);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--card-border);border-radius:var(--radius);padding:22px 20px;font-size:1.02rem;font-weight:700;line-height:1.58;min-height:98px;display:flex;align-items:center;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.q-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#4f31e4,#38b6f5,#b5e320);border-radius:4px 0 0 4px}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt-btn{border:1.5px solid rgba(56,182,245,.15);border-radius:16px;padding:14px 13px;font-family:'Nunito',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;text-align:left;line-height:1.4;min-height:78px;display:flex;align-items:center;gap:10px;transition:border .15s,background .15s,transform .12s,box-shadow .15s;background:rgba(10,22,52,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--white);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.opt-btn:hover:not(:disabled){border-color:rgba(56,182,245,.6);background:rgba(22,50,90,.75);transform:translateY(-2px);box-shadow:0 8px 24px rgba(56,182,245,.2)}
+.opt-btn:active:not(:disabled){transform:scale(.98)}.opt-btn:disabled{cursor:default}
+.opt-letter{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:800;flex-shrink:0}
+.opt-a .opt-letter{background:#3a1a6e;color:#c4a0ff}.opt-b .opt-letter{background:#1a3a6e;color:#90caff}
+.opt-c .opt-letter{background:#1a4a2a;color:#90ffb0}.opt-d .opt-letter{background:#4a2a1a;color:#ffc090}
+.opt-btn.correct{background:#1a4a2a;border-color:#2ecc71;color:#90ffb0}.opt-btn.correct .opt-letter{background:#2ecc71;color:#0a2a14}
+.opt-btn.wrong{background:#4a1a1a;border-color:#e74c3c;color:#ffb0b0;opacity:.8}.opt-btn.wrong .opt-letter{background:#e74c3c;color:#fff}
+.opt-btn.reveal{background:#1a4a2a;border-color:#2ecc71;color:#90ffb0}.opt-btn.reveal .opt-letter{background:#2ecc71;color:#0a2a14}
+.opt-btn.dimmed{opacity:.35}
+.feedback-box{border-radius:12px;padding:13px 16px;font-size:.87rem;font-weight:700;line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.feedback-box.correct-fb{background:#1a4a2a;border:1.5px solid #2ecc71;color:#90ffb0}
+.feedback-box.wrong-fb{background:#4a1a1a;border:1.5px solid #e74c3c;color:#ffb0b0}
+.feedback-box.timeout-fb{background:#2a2a1a;border:1.5px solid #f0a500;color:#ffe090}
+.feedback-icon{font-size:1.2rem;flex-shrink:0}.feedback-exp{font-size:.78rem;font-weight:600;opacity:.85;margin-top:3px}
+.combo-pop{position:fixed;top:72px;right:18px;background:var(--lime);color:var(--navy);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem;padding:7px 16px;border-radius:99px;z-index:999;animation:popUp .3s ease,fadeOut .4s ease 1.6s forwards;pointer-events:none}
+@keyframes popUp{from{transform:scale(.5) translateY(10px);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes fadeOut{to{opacity:0;transform:translateY(-10px)}}
+.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.cat-pop{position:fixed;bottom:24px;right:18px;z-index:1000;pointer-events:none;animation:catBounceIn .35s cubic-bezier(.34,1.56,.64,1),catFadeOut .5s ease 2.4s forwards}
+.cat-pop img{width:130px;height:130px;object-fit:cover;border-radius:20px;border:3px solid var(--lime);box-shadow:0 0 28px rgba(181,227,32,.55),0 8px 32px rgba(0,0,0,.5)}
+.gif-emoji{font-size:3.5rem;width:100px;height:100px;display:flex;align-items:center;justify-content:center;background:rgba(10,22,52,.8);border-radius:20px;border:3px solid var(--lime);box-shadow:0 0 28px rgba(181,227,32,.4)}
+@keyframes catBounceIn{from{transform:scale(.3) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes catFadeOut{to{opacity:0;transform:scale(.8) translateY(20px)}}
+.dog-pop{position:fixed;bottom:24px;left:18px;z-index:1000;pointer-events:none;animation:dogSlideIn .35s cubic-bezier(.34,1.56,.64,1),dogFadeOut .5s ease 2.4s forwards}
+.dog-pop img,.dog-emoji{width:130px;height:130px;object-fit:cover;border-radius:20px;border:3px solid #e74c3c;box-shadow:0 0 28px rgba(231,76,60,.6),0 8px 32px rgba(0,0,0,.5)}
+.dog-emoji{font-size:3.5rem;display:flex;align-items:center;justify-content:center;background:rgba(10,22,52,.8)}
+@keyframes dogSlideIn{from{transform:scale(.3) translateY(40px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes dogFadeOut{to{opacity:0;transform:scale(.8) translateY(20px)}}
+.result-card{background:var(--card);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid var(--card-border);border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);position:relative;overflow:hidden}
+.result-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#4f31e4,#38b6f5,#b5e320,transparent)}
+.result-card .big{font-size:3.2rem;margin-bottom:8px;display:block}
+.result-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.result-card .score-big{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:700;color:var(--lime);line-height:1;margin:8px 0 3px}
+.result-card .score-label{color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.stats-row{display:flex;gap:9px;margin:14px 0}
+.stat-cell{flex:1;background:rgba(6,14,31,.6);backdrop-filter:blur(10px);border:1px solid rgba(56,182,245,.1);border-radius:14px;padding:12px 8px;text-align:center}
+.stat-cell .val{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.25rem}
+.stat-cell .lbl{font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.tries-label{text-align:center;font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.lb-title{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:2px}
+.lb-sub{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:12px}
+.lb-row{display:flex;align-items:center;gap:11px;background:rgba(10,22,52,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(56,182,245,.14);border-radius:16px;padding:13px 15px;margin-bottom:8px;transition:border .2s,box-shadow .2s;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.lb-row.me{border-color:var(--lime);box-shadow:0 0 20px rgba(181,227,32,.15)}
+.lb-rank{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.1rem;min-width:30px;text-align:center}
+.lb-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;border:2px solid rgba(56,182,245,.2)}
+.lb-info{flex:1}.lb-name{font-weight:700;font-size:.9rem}.lb-detail{font-size:.72rem;color:var(--muted);margin-top:1px}
+.lb-score{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--lime)}
+.lb-global-badge{display:inline-block;background:rgba(56,182,245,.12);border:1px solid rgba(56,182,245,.3);border-radius:99px;padding:3px 12px;font-size:.68rem;font-weight:700;color:var(--sky);letter-spacing:.5px;margin-bottom:10px}
+@media(max-width:420px){.options-grid{grid-template-columns:1fr}.splash-card h1{font-size:1.4rem}.stats-row{flex-wrap:wrap}.stat-cell{min-width:calc(50% - 5px)}.av-opt{width:46px;height:46px;font-size:1.3rem}}
+</style>
+</head>
+<body>
+<div class="bg-glow-line"></div>
+<div class="bg-texture"></div>
+<div class="bg-grid"></div>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <div class="unmsm-logo-block">
+        <div class="unmsm-logo-top">UNMSM</div>
+        <div class="unmsm-logo-sub">Decana de América</div>
+        <div class="unmsm-logo-line"></div>
+      </div>
+      <div class="logo">Chapa Tu <span>Regalo</span><small>Grupo 7 · MEU 2026</small></div>
+    </div>
+    <div class="badge-unmsm">UNMSM</div>
+  </div>
+
+  <div class="screen active" id="sSplash">
+    <div class="splash-card">
+      <div class="splash-unmsm-logo">
+        <div class="splash-unmsm-top">UNMSM</div>
+        <div class="splash-unmsm-line"></div>
+        <div class="splash-unmsm-name">Universidad Nacional Mayor de San Marcos</div>
+      </div>
+      <h1>Chapa Tu <em>Regalo</em> 🎁</h1>
+      <p>15 preguntas sobre Búsqueda Bibliográfica y Registro de Información.<br>Responde rápido, acumula puntos y gana tu regalo.</p>
+      <div class="pills">
+        <div class="pill">❤️ 3 vidas</div><div class="pill">⏱ 20 seg</div>
+        <div class="pill">🏆 Ranking global</div><div class="pill">🔁 3 intentos</div>
+      </div>
+      <div class="avatar-section">
+        <div class="avatar-label">Elige tu avatar</div>
+        <div class="avatar-grid" id="avatarGrid"></div>
+      </div>
+      <input class="name-input" id="nameIn" type="text" placeholder="Tu nombre o apodo…" maxlength="22" autocomplete="off"/>
+      <button class="btn btn-lime" id="btnPlay">¡Jugar ahora!</button>
+    </div>
+    <div id="splashLb" style="display:none;">
+      <div class="lb-title">🏆 Ranking Global</div>
+      <div style="text-align:center;margin-bottom:8px"><span class="lb-global-badge">🌐 Compartido entre todos</span></div>
+      <div class="lb-sub" id="splashLbSub">Top jugadores</div>
+      <div id="splashLbRows"></div>
+    </div>
+  </div>
+
+  <div class="screen" id="sQuiz">
+    <div class="hud">
+      <div class="hud-avatar-mini" id="hudAv"></div>
+      <div class="hud-lives" id="hudLives"></div>
+      <div class="hud-score"><small>Puntaje</small><span id="hudScore">0</span></div>
+      <div class="timer-wrap">
+        <svg class="timer-svg" width="48" height="48" viewBox="0 0 48 48">
+          <circle class="timer-track" cx="24" cy="24" r="20"/>
+          <circle class="timer-fill" id="timerArc" cx="24" cy="24" r="20" stroke-dasharray="125.6" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="timerNum">20</div>
+      </div>
+    </div>
+    <div class="q-label" id="qLabel">Pregunta 1 de 15</div>
+    <div class="progress-bar"><div class="progress-fill" id="progFill" style="width:0%"></div></div>
+    <div class="q-card" id="qCard"></div>
+    <div class="options-grid" id="optGrid"></div>
+    <div id="feedbackBox" style="display:none;" class="feedback-box"></div>
+    <button class="btn btn-violet" id="btnNext" style="display:none;">Siguiente →</button>
+  </div>
+
+  <div class="screen" id="sOver">
+    <div class="result-card" id="overCard">
+      <span class="big" id="overEmoji">💔</span>
+      <h2 id="overTitle">¡Sin vidas!</h2>
+      <div class="score-big" id="overScore">0</div>
+      <div class="score-label">puntos</div>
+      <div class="stats-row" id="overStats"></div>
+      <div class="tries-label" id="triesLabel"></div>
+    </div>
+    <button class="btn btn-lime" id="btnRetry" style="display:none;">🔁 Intentar de nuevo</button>
+    <button class="btn btn-ghost" id="btnLbOver">Ver ranking global 🌐</button>
+  </div>
+
+  <div class="screen" id="sLb">
+    <div class="lb-title">🏆 Ranking Global</div>
+    <div style="text-align:center;margin-bottom:6px"><span class="lb-global-badge">🌐 Todos los jugadores</span></div>
+    <div class="lb-sub" id="lbSub">Cargando…</div>
+    <div id="lbRows"></div>
+    <button class="btn btn-lime" id="btnPlayAgain">Jugar de nuevo</button>
+    <button class="btn btn-ghost" id="btnBackToMenu">Volver al menú</button>
+  </div>
+</div>
+
+<script>
+const AVATARS=['🦁','🐯','🦊','🐺','🐸','🐧','🦋','🐙','🦄','🐲','🦅','🐻','🐼','🦝','🐵','⭐'];
+let selectedAvatar=AVATARS[0];
+function buildAvatarGrid(){
+  const grid=document.getElementById('avatarGrid');
+  grid.innerHTML=AVATARS.map((av,i)=>`<div class="av-opt${i===0?' selected':''}" data-av="${av}">${av}</div>`).join('');
+  grid.querySelectorAll('.av-opt').forEach(el=>{
+    el.addEventListener('click',()=>{
+      grid.querySelectorAll('.av-opt').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected'); selectedAvatar=el.dataset.av;
+    });
+  });
+}
+buildAvatarGrid();
+
+const QS=[
+  {q:"¿Por qué la búsqueda bibliográfica es una competencia ciudadana y no solo académica?",opts:["Porque permite acceder a redes sociales de forma segura","Porque ayuda a distinguir información confiable en un contexto de fake news y desinformación","Porque es requisito obligatorio para graduarse en cualquier universidad","Porque facilita copiar información sin cometer plagio"],ans:1,exp:"En un contexto donde la desinformación se propaga 6 veces más rápido que la información verificada (Vosoughi et al., 2018), saber buscar y evaluar fuentes es una competencia ciudadana fundamental."},
+  {q:"¿Cuál es la diferencia principal entre una fuente primaria y una fuente secundaria?",opts:["Las primarias son más antiguas que las secundarias","Las secundarias solo existen en formato digital","Las primarias contienen información original; las secundarias analizan o reorganizan esa información","Las primarias son más confiables porque las escribe el gobierno"],ans:2,exp:"Las fuentes primarias contienen información original (artículos, tesis, ponencias). Las secundarias recopilan, analizan o reorganizan esa información: bases de datos, índices y revisiones sistemáticas."},
+  {q:"¿Qué es el 'ruido documental' en una búsqueda bibliográfica?",opts:["La música de fondo al buscar en internet","Los documentos irrelevantes que aparecen entre los resultados de búsqueda","El exceso de fuentes confiables que dificultan elegir","Los errores de ortografía en los títulos de los artículos"],ans:1,exp:"El ruido documental ocurre cuando se recuperan documentos que no son pertinentes al tema. Puede deberse a términos demasiado amplios o a la polisemia de algunas palabras."},
+  {q:"¿Qué hace que la búsqueda bibliográfica sea una actividad 'planificada' en el contexto universitario?",opts:["Que siempre se realiza en la biblioteca física","Que responde a objetivos claramente definidos y no a impulsos espontáneos","Que debe durar al menos dos horas por sesión","Que solo la pueden hacer los docentes investigadores"],ans:1,exp:"En el contexto universitario, la búsqueda de información es un proceso planificado que responde a objetivos claramente definidos, no un acceso espontáneo a cualquier fuente disponible."},
+  {q:"¿Por qué el plagio es considerado una falta grave en el ámbito académico?",opts:["Solo porque lo prohíbe el reglamento universitario","Porque viola la honestidad intelectual y puede implicar invalidación de trabajos o expulsión","Porque internet siempre detecta el texto copiado automáticamente","Porque reduce la creatividad del investigador"],ans:1,exp:"El plagio es una falta ética grave: apropiar ideas o palabras ajenas sin crédito puede acarrear invalidación de trabajos, expulsión de instituciones o retiro de publicaciones científicas."},
+  {q:"¿Cuál de estas herramientas es un gestor de referencias bibliográficas?",opts:["Google Maps","Microsoft Teams","Zotero","Adobe Photoshop"],ans:2,exp:"Zotero (junto con Mendeley y RefWorks) es un gestor de referencias bibliográficas que permite importar referencias, organizar documentos, generar bibliografías e insertar citas en procesadores de texto."},
+  {q:"¿Qué distingue a la paráfrasis de una 'copia encubierta'?",opts:["La paráfrasis no necesita citar al autor original","La copia encubierta es más larga que la paráfrasis","La paráfrasis refleja comprensión genuina cambiando estructura y vocabulario, no solo algunas palabras","Son lo mismo si no se usan comillas"],ans:2,exp:"La paráfrasis debe reflejar una comprensión genuina de las ideas, modificando estructura sintáctica y vocabulario. Cambiar solo algunas palabras manteniendo la estructura original sigue siendo una copia encubierta."},
+  {q:"¿Qué información mínima debe tener una ficha bibliográfica?",opts:["Solo el título y el año","Autor o autores, título, editorial o revista, lugar y año de publicación","El resumen completo del texto y las palabras clave","El nombre del profesor que recomendó la fuente"],ans:1,exp:"La ficha bibliográfica debe incluir autor(es), título, editorial o revista, lugar y año de publicación. Su función es permitir la localización del documento y su posterior citación."},
+  {q:"Según Morales Campos (2006), el acceso a la información es…",opts:["Un privilegio exclusivo de los investigadores con doctorado","Un servicio de pago que deben costear las universidades","Un derecho cultural que debe garantizarse en condiciones de igualdad","Una habilidad innata que no se puede enseñar"],ans:2,exp:"Morales Campos (2006) sostiene que el acceso a la información es un derecho cultural que debe garantizarse en condiciones de igualdad, reforzando la necesidad de formación en competencias informacionales."},
+  {q:"¿Cuándo se justifica usar una cita textual en lugar de paráfrasis?",opts:["Siempre que el texto sea difícil de entender","Cuando las palabras exactas del autor son irreemplazables: definiciones precisas o formulaciones clave","Para hacer el trabajo más largo y alcanzar el número de páginas requerido","Nunca; las citas textuales están prohibidas en APA"],ans:1,exp:"La cita textual debe reservarse para casos donde las palabras exactas del autor resultan irreemplazables: definiciones precisas, formulaciones especialmente afortunadas o expresiones de importancia argumentativa."},
+  {q:"¿Qué es la 'alfabetización informacional' según la monografía?",opts:["Aprender a leer y escribir correctamente en la universidad","El conjunto de habilidades para reconocer cuándo se necesita información y saber buscarla, evaluarla y aprovecharla","La capacidad de memorizar información bibliográfica sin cometer errores","El manejo exclusivo de bases de datos científicas en inglés"],ans:1,exp:"La alfabetización informacional es el conjunto de habilidades que permiten reconocer cuándo se necesita información y saber cómo buscarla, evaluarla y aprovecharla eficazmente."},
+  {q:"¿Por qué el resumen académico es diferente a uno informal?",opts:["Porque el académico solo puede hacerlo el profesor","Porque exige selección rigurosa de ideas principales, presentación coherente y cita del autor original","Porque el académico siempre es más largo que el texto original","Porque en el informal no se necesita leer el texto completo"],ans:1,exp:"El resumen académico exige identificar la tesis central, los argumentos y las conclusiones del autor, descartando ejemplos y detalles secundarios. Además debe ir acompañado de la cita del autor original."},
+  {q:"En APA, ¿qué diferencia hay entre una 'lista de referencias' y una 'bibliografía'?",opts:["Son exactamente lo mismo, APA usa ambos términos","La bibliografía es más corta que la lista de referencias","Las referencias solo incluyen obras citadas en el texto; la bibliografía puede incluir obras consultadas pero no citadas","La bibliografía es obligatoria en APA y las referencias son opcionales"],ans:2,exp:"APA distingue referencias (solo obras citadas en el texto) de bibliografía (obras consultadas aunque no citadas). APA usa exclusivamente el término 'referencias'."},
+  {q:"¿Cuál es la primera etapa del proceso de búsqueda bibliográfica?",opts:["Descargar todos los artículos disponibles sobre el tema","Crear una cuenta en Zotero o Mendeley","Analizar la situación y definir claramente para qué se busca y qué se espera obtener","Seleccionar la base de datos más conocida internacionalmente"],ans:2,exp:"La primera etapa es el análisis de la situación y definición de la búsqueda: tener claridad sobre para qué se busca, identificar el ámbito disciplinario y el enfoque desde el que se abordará el tema."},
+  {q:"¿Por qué la monografía considera que buscar información 'es bastante más que escribir palabras en un buscador'?",opts:["Porque los buscadores como Google están prohibidos en la academia","Porque es un proceso sistemático, reflexivo y crítico que exige método y ética","Porque solo se puede buscar en bases de datos de pago","Porque los buscadores nunca devuelven resultados útiles para trabajos académicos"],ans:1,exp:"La búsqueda de información es un proceso sistemático, reflexivo y crítico que exige método y ética. Las capacidades desarrolladas son la base de cualquier trabajo académico serio y una competencia ciudadana fundamental."}
+];
+
+const MAX_LIVES=3,MAX_TRIES=3,TIME=20,CIRC=2*Math.PI*20;
+const LB_KEY="grupo7_lb_v2";
+
+// ── SHARED STORAGE LEADERBOARD ──
+async function getLb(){
+  try{const r=await window.storage.get(LB_KEY,true);return r?JSON.parse(r.value):[];}catch(e){return[];}
+}
+async function addScore(name,avatar,sc,cor,wr){
+  try{
+    let lb=await getLb();
+    const idx=lb.findIndex(p=>p.name.toLowerCase()===name.toLowerCase());
+    const entry={name,avatar,score:sc,correct:cor,wrong:wr,ts:Date.now()};
+    if(idx>=0){if(sc>lb[idx].score)lb[idx]=entry;}else{lb.push(entry);}
+    lb.sort((a,b)=>b.score-a.score);
+    await window.storage.set(LB_KEY,JSON.stringify(lb),true);
+  }catch(e){console.warn('storage err',e);}
+}
+async function renderSplashLb(){
+  const lb=await getLb();
+  const box=document.getElementById('splashLb');
+  if(!lb.length){box.style.display='none';return;}
+  box.style.display='block';
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('splashLbSub').textContent=`${lb.length} jugador${lb.length!==1?'es':''} en el ranking`;
+  document.getElementById('splashLbRows').innerHTML=lb.slice(0,5).map((p,i)=>`
+    <div class="lb-row">
+      <div class="lb-rank">${medals[i]||i+1}</div>
+      <div class="lb-av">${p.avatar||'🎓'}</div>
+      <div class="lb-info"><div class="lb-name">${esc(p.name)}</div><div class="lb-detail">✅ ${p.correct} · ❌ ${p.wrong}</div></div>
+      <div class="lb-score">${p.score}</div>
+    </div>`).join('');
+}
+async function showLeaderboard(){
+  document.getElementById('lbSub').textContent='Cargando…';
+  document.getElementById('lbRows').innerHTML='<div style="text-align:center;padding:20px;color:var(--muted)">⏳ Cargando ranking…</div>';
+  show('sLb');
+  const lb=await getLb();
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('lbSub').textContent=`${lb.length} jugador${lb.length!==1?'es':''} en el ranking global`;
+  document.getElementById('lbRows').innerHTML=lb.length?lb.map((p,i)=>`
+    <div class="lb-row${p.name===playerName?' me':''}">
+      <div class="lb-rank">${medals[i]||'#'+(i+1)}</div>
+      <div class="lb-av">${p.avatar||'🎓'}</div>
+      <div class="lb-info">
+        <div class="lb-name">${esc(p.name)}${p.name===playerName?' <span style="color:var(--lime);font-size:.7rem;">● Tú</span>':''}</div>
+        <div class="lb-detail">✅ ${p.correct} · ❌ ${p.wrong} · ${new Date(p.ts).toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}</div>
+      </div>
+      <div class="lb-score">${p.score} pts</div>
+    </div>`).join(''):'<div style="text-align:center;padding:20px;color:var(--muted)">Nadie ha jugado aún 👀</div>';
+}
+
+// ── STATE ──
+let playerName="",playerAvatar=AVATARS[0],lives=MAX_LIVES,score=0,correct=0,wrong=0,combo=0,qIdx=0,answered=false,timerVal=TIME,timerTick=null,triesLeft=MAX_TRIES,order=[];
+function shuffleOrder(){order=QS.map((_,i)=>i).sort(()=>Math.random()-.5);}
+
+// ── SCREENS ──
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+
+// ── START ──
+document.getElementById('btnPlay').addEventListener('click',()=>{
+  const n=document.getElementById('nameIn').value.trim();
+  if(!n){document.getElementById('nameIn').focus();document.getElementById('nameIn').style.borderColor='#e74c3c';return;}
+  document.getElementById('nameIn').style.borderColor='';
+  playerName=n; playerAvatar=selectedAvatar; triesLeft=MAX_TRIES; startGame();
+});
+document.getElementById('nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('btnPlay').click();});
+function startGame(){lives=MAX_LIVES;score=0;correct=0;wrong=0;combo=0;qIdx=0;shuffleOrder();show('sQuiz');renderHud();loadQuestion();}
+
+// ── HUD ──
+function renderHud(){
+  document.getElementById('hudAv').textContent=playerAvatar;
+  document.getElementById('hudLives').innerHTML='❤️'.repeat(lives)+'🖤'.repeat(MAX_LIVES-lives);
+  document.getElementById('hudScore').textContent=score;
+}
+
+// ── QUESTION ──
+function loadQuestion(){
+  if(qIdx>=QS.length){endGame(true);return;}
+  answered=false;
+  const q=QS[order[qIdx]];
+  document.getElementById('qLabel').textContent=`Pregunta ${qIdx+1} de ${QS.length}`;
+  document.getElementById('progFill').style.width=(qIdx/QS.length*100)+'%';
+  document.getElementById('qCard').textContent=q.q;
+  document.getElementById('feedbackBox').style.display='none';
+  document.getElementById('btnNext').style.display='none';
+  const letters=['A','B','C','D'],clss=['opt-a','opt-b','opt-c','opt-d'];
+  const shuffled=q.opts.map((o,i)=>({o,orig:i})).sort(()=>Math.random()-.5);
+  document.getElementById('optGrid').innerHTML=shuffled.map((item,i)=>`
+    <button class="opt-btn ${clss[i]}" data-orig="${item.orig}">
+      <span class="opt-letter">${letters[i]}</span><span>${esc(item.o)}</span>
+    </button>`).join('');
+  document.querySelectorAll('.opt-btn').forEach(btn=>btn.addEventListener('click',()=>pick(btn,q)));
+  startTimer();
+}
+
+// ── TIMER ──
+function startTimer(){clearInterval(timerTick);timerVal=TIME;updateTimer();timerTick=setInterval(()=>{timerVal--;updateTimer();if(timerVal<=0){clearInterval(timerTick);timeout();}},1000);}
+function updateTimer(){
+  document.getElementById('timerNum').textContent=timerVal;
+  const offset=CIRC*(1-timerVal/TIME);
+  const arc=document.getElementById('timerArc');
+  arc.style.strokeDashoffset=offset;
+  arc.style.stroke=timerVal<=5?'#e74c3c':timerVal<=10?'#f0a500':'#38b6f5';
+}
+function stopTimer(){clearInterval(timerTick);}
+
+// ── PICK / TIMEOUT ──
+function pick(btn,q){
+  if(answered)return;
+  answered=true;stopTimer();
+  const orig=parseInt(btn.dataset.orig);
+  const isCorrect=orig===q.ans;
+  disableOpts();revealOpts(q.ans);
+  if(isCorrect){
+    btn.classList.add('correct');
+    const pts=500+Math.round(timerVal/TIME*500)+(combo>=2?200:0);
+    score+=pts;correct++;combo++;
+    renderHud();
+    showFeedback('correct',`+${pts} pts ${combo>=2?'🔥 Combo x'+combo:''}`,q.exp);
+    showCat();
+    if(combo>=2)showCombo(combo);
+  }else{
+    btn.classList.add('wrong');combo=0;
+    loseLife();
+    showFeedback('wrong','❌ Incorrecto',q.exp);
+    showDog();
+  }
+  showNext();
+}
+function timeout(){
+  if(answered)return;
+  answered=true;
+  const q=QS[order[qIdx]];
+  disableOpts();revealOpts(q.ans);combo=0;
+  loseLife();
+  showFeedback('timeout','⏰ Tiempo agotado',q.exp);
+  showDog();
+  showNext();
+}
+function loseLife(){
+  lives--;wrong++;renderHud();
+  document.getElementById('hudLives').classList.add('shake');
+  setTimeout(()=>document.getElementById('hudLives').classList.remove('shake'),500);
+  if(lives<=0){setTimeout(()=>endGame(false),900);}
+}
+function disableOpts(){document.querySelectorAll('.opt-btn').forEach(b=>{b.disabled=true;b.classList.add('dimmed');});}
+function revealOpts(ansOrig){document.querySelectorAll('.opt-btn').forEach(b=>{b.classList.remove('dimmed');if(parseInt(b.dataset.orig)===ansOrig)b.classList.add('reveal');});}
+function showFeedback(type,title,exp){
+  const box=document.getElementById('feedbackBox');
+  const icons={correct:'✅',wrong:'❌',timeout:'⏰'};
+  const cls={correct:'correct-fb',wrong:'wrong-fb',timeout:'timeout-fb'};
+  box.className='feedback-box '+cls[type];
+  box.innerHTML=`<div class="feedback-icon">${icons[type]}</div><div><div>${title}</div><div class="feedback-exp">${esc(exp)}</div></div>`;
+  box.style.display='flex';
+}
+function showNext(){
+  if(lives<=0)return;
+  const btn=document.getElementById('btnNext');
+  btn.style.display='block';
+  btn.textContent=qIdx+1>=QS.length?'Ver resultados 🎉':'Siguiente →';
+}
+document.getElementById('btnNext').addEventListener('click',()=>{qIdx++;loadQuestion();});
+
+// ── CAT & DOG POPUPS ──
+function showCat(){
+  const old=document.querySelector('.cat-pop');if(old)old.remove();
+  const el=document.createElement('div');el.className='cat-pop';
+  el.innerHTML='<div class="gif-emoji">😸✅</div>';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3000);
+}
+function showDog(){
+  const old=document.querySelector('.dog-pop');if(old)old.remove();
+  const el=document.createElement('div');el.className='dog-pop';
+  el.innerHTML='<div class="dog-emoji">🐶💔</div>';
+  document.body.appendChild(el);setTimeout(()=>el.remove(),3000);
+}
+
+// ── COMBO ──
+function showCombo(n){
+  const old=document.querySelector('.combo-pop');if(old)old.remove();
+  const el=document.createElement('div');el.className='combo-pop';el.textContent=`🔥 Combo x${n}`;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),2100);
+}
+
+// ── END GAME ──
+async function endGame(won){
+  stopTimer();
+  await addScore(playerName,playerAvatar,score,correct,wrong);
+  triesLeft--;
+  document.getElementById('progFill').style.width='100%';
+  const emoji=won?(score>=800?'🏆':score>=500?'🎉':'👏'):(lives<=0?'💔':'⏰');
+  const title=won?(score>=800?'¡Perfecto!':score>=500?'¡Muy bien!':'¡Completado!'):'¡Sin vidas!';
+  document.getElementById('overEmoji').textContent=emoji;
+  document.getElementById('overTitle').textContent=title;
+  document.getElementById('overScore').textContent=score;
+  document.getElementById('overStats').innerHTML=`
+    <div class="stat-cell"><div class="val" style="color:#2ecc71">${correct}</div><div class="lbl">Correctas</div></div>
+    <div class="stat-cell"><div class="val" style="color:#e74c3c">${wrong}</div><div class="lbl">Errores</div></div>
+    <div class="stat-cell"><div class="val" style="color:#38b6f5">${QS.length-qIdx-(won?0:1)}</div><div class="lbl">Sin resp.</div></div>`;
+  const trLabel=document.getElementById('triesLabel');
+  if(triesLeft>0){trLabel.textContent=`Te quedan ${triesLeft} intento${triesLeft>1?'s':''} más`;document.getElementById('btnRetry').style.display='block';}
+  else{trLabel.textContent='Has usado tus 3 intentos';document.getElementById('btnRetry').style.display='none';}
+  show('sOver');
+}
+document.getElementById('btnRetry').addEventListener('click',()=>startGame());
+document.getElementById('btnLbOver').addEventListener('click',()=>showLeaderboard());
+document.getElementById('btnPlayAgain').addEventListener('click',()=>{if(triesLeft>0){startGame();}else{show('sSplash');renderSplashLb();}});
+document.getElementById('btnBackToMenu').addEventListener('click',()=>{show('sSplash');renderSplashLb();});
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+renderSplashLb();
+</script>
+</body>
+</html>
